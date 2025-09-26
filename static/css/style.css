@@ -1,0 +1,514 @@
+/* Reset Defaults */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow-x:hidden;
+}
+
+@media screen and (max-width: 768px) {
+  html,body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    min-width:100vw;
+    overflow-x:hidden;
+  }
+
+  main, .bottom-left, .bottom-right, .top-right{
+    width: 100%
+  }
+
+  .mobile-only{
+    width: 100%
+  }
+}
+
+/* Header Styling */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #003049;
+  color: white;
+  padding: 10px 20px;
+  height: 60px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+@media screen and (max-width: 768px){
+  header {
+    padding: 10px;
+  }
+}
+
+/* Logo Styling */
+.logo img {
+  height: 50px;
+  max-width: 180px;
+}
+
+/* Menu Button (Always Visible) */
+.menu-button {
+  font-size: 30px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: white;
+  display: block; /* Visible on both desktop & mobile */
+  position: absolute;
+  right: 20px;
+  top: 15px;
+}
+
+@media screen and (max-width: 768px){
+  .menu-button{
+    position: fixed;
+    top: 15px;
+    right: 15px;
+  }
+}
+
+/* Menu (Hidden by Default) */
+.menu {
+  display: none;
+  position: absolute;
+  top: 60px;
+  right: 10px;
+  background: white;
+  color: black;
+  border-radius: 5px;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+  flex-direction: column;
+  width: 250px;
+  padding: 10px 0;
+}
+
+.menu a {
+  display: block;
+  text-align: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ccc;
+  color: black;
+  text-decoration: none;
+}
+
+.menu a:last-child {
+  border-bottom: none;
+}
+
+/* Show Menu When Button Clicked */
+.menu.show {
+  display: flex;
+}
+
+/* Responsive Design for Desktop */
+@media screen and (min-width: 769px) {
+  .menu {
+    display: none; /* Keep hidden until button is clicked */
+  }
+}
+
+.mobile-only{
+  display:none;
+}
+
+@media screen and (max-width: 768px) {
+  .mobile-only{
+    width: 100%;
+    height: 30vh;
+    object-fit: cover;
+    display: block;
+    margin-top: 60px;
+    text-align: center;
+  }
+}
+
+.mobile-round-images{
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .mobile-round-images{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    margin-top: 10px;
+  }
+
+  .mobile-round-images img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit:cover; 
+  }
+}
+
+@media screen and (min-width: 600px) and (max-width: 1024px){
+  .mobile-round-images img{
+    width: 80px;
+    height: 80px;
+  }
+}
+
+
+/* Main Content Grid */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  flex-grow: 1;
+  margin-top: 60px; /* Push content below the fixed header */
+  width:100%;
+}
+
+.grid {
+  border: 1px solid #fbf8f8;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-left {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  height: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  .top-left{
+    display: none;
+  }
+}
+
+.top-left .box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e4e5f3;
+  background-color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  height: 100%;
+  text-align: center;
+  padding: 10px;
+}
+
+.top-left .box img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.top-left .box a {
+  text-decoration: none;
+  color: black;
+  font-size: 16px;
+}
+
+.top-left .box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.top-right {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f6f4f3;
+  color: #070707;
+}
+
+.top-right h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.projects-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.projects {
+  display: flex;
+  gap: 10px;
+}
+
+.projects img {
+  width: 150px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.prev-btn, .next-btn {
+  background-color: #003049;
+  color: white;
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prev-btn:hover, .next-btn:hover {
+  background-color: #005f73;
+}
+
+
+.projects {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 10px; /* Adjust as needed */
+}
+
+
+.bottom-left {
+  grid-column: 1;
+  grid-row: 2;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom-left h2 {
+  background-color: #003d75;
+  color: white;
+  padding: 10px;
+  font-size: 22px;
+  text-align: left;
+}
+
+.bottom-left .content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bottom-left .content .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bottom-left select {
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.bottom-left button {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: rgb(251, 104, 36);
+  color: white;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bottom-left {
+    order: 2; /* Moves bottom-left grid below the round images */
+    width : 100%;
+  }
+
+  .top-right{
+    order: 3;
+  }
+
+  .bottom-right{
+    order: 4;
+    width: 100%
+  }
+}
+
+
+.bottom-right {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  font-size: 18px;
+  background-color: #ffffff;
+  color: #003049;
+  position: relative; /* Added to position the social icons container */
+}
+
+.bottom-right h2 {
+  background-color: #003049;
+  color: white;
+  padding: 10px;
+  font-size: 22px;
+  width: 100%;
+}
+
+.bottom-right ul {
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.bottom-right ul li {
+  font-size: 18px;
+}
+
+.bottom-right .view-more {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  grid-column: span 2;
+}
+
+.bottom-right .view-more a {
+  color: orange;
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.bottom-right .view-more a:hover {
+  text-decoration: underline;
+}
+
+/* Social Icons in Bottom Right */
+.social-icons {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.social-icons img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+  cursor: pointer;
+  border : 1px solid #ccc  ;
+}
+
+@media screen and (max-width: 768px) {
+  .social-icons {
+    position: fixed;  /* Fix to the screen */
+    bottom: 20px; /* Keeps icons slightly above the bottom */
+    right: 20px; /* Keeps them away from the right edge */
+    z-index: 1000; /* Ensures they stay above other content */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Increases spacing to prevent merging */
+  }
+
+  .social-icons img {
+    width: 50px; /* Slightly bigger for better touch */
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid #ccc; /* Improves visibility */
+    background-color: white; /* Prevents blending with background */
+    padding: 5px; /* Adds spacing for better separation */
+  }
+}
+
+footer {
+  background-color: #003049;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Popup Styles */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+}
+
+.popup-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  width: 300px;
+  position: relative;
+}
+
+.popup .close-btn {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Input styles */
+.popup-content input,
+.popup-content select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+}
+
+.popup-content button {
+  background-color: rgb(251, 104, 36);
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}   
